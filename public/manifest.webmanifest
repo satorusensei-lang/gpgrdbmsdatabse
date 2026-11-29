@@ -1,0 +1,37 @@
+{
+  "name": "GPG Student Database - Computer Engineering",
+  "short_name": "GPG Students",
+  "description": "Student register for Government Polytechnic Gandhinagar, Computer Engineering, Semester 3, AY 2026-27.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F5F7FB",
+  "theme_color": "#142B4A",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "Student directory", "url": "/students.html" },
+    { "name": "Add student", "url": "/students.html#add" },
+    { "name": "Reports", "url": "/reports.html" }
+  ]
+}

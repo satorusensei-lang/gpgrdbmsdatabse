@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142B4A">
+  <meta name="description" content="Import students into the GPG Student Database from a CSV file with validation and duplicate detection.">
+  <title>Import Students · GPG Student Database</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="import" data-title="Import" data-subtitle="Student import">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation"></aside>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <div class="app-body">
+      <header class="topbar" id="topbar"></header>
+
+      <main id="main" class="page">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Student import</p>
+            <h1>Import Students</h1>
+            <p class="page-sub">Upload a CSV file, review every row, then confirm. Existing records are never overwritten.</p>
+          </div>
+          <div class="heading-actions">
+            <button class="btn btn-soft" type="button" id="templateButton">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>
+              Download CSV template
+            </button>
+            <a class="btn btn-primary" href="/students.html">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+              Student directory
+            </a>
+          </div>
+        </div>
+
+        <section class="panel" aria-labelledby="uploadHeading">
+          <header class="panel-head">
+            <div>
+              <h2 id="uploadHeading">1 · Upload file</h2>
+              <p>CSV files up to 1000 records</p>
+            </div>
+          </header>
+
+          <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Choose a CSV file to import">
+            <span class="stat-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 21h16"/></svg>
+            </span>
+            <strong id="dropTitle">Drop a CSV file here, or click to browse</strong>
+            <span>Expected columns: enrollment_no, name, division, batch (sr_no optional)</span>
+            <input id="fileInput" type="file" accept=".csv,text/csv" hidden>
+          </div>
+
+          <div class="form-note" style="margin-top:14px">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg>
+            <span>Enrollment numbers must be exactly 12 digits and unique. Rows already in the database are reported as duplicates and skipped — nothing is ever overwritten.</span>
+          </div>
+        </section>
+
+        <section class="panel" id="previewPanel" hidden aria-labelledby="previewHeading">
+          <header class="panel-head">
+            <div>
+              <h2 id="previewHeading">2 · Review and confirm</h2>
+              <p id="previewSummary">—</p>
+            </div>
+            <span class="pill" id="filePill">—</span>
+          </header>
+
+          <div class="import-summary" id="importSummary"></div>
+
+          <div class="import-table-wrap" style="margin-top:14px">
+            <table class="import-table">
+              <thead>
+                <tr>
+                  <th scope="col">Line</th>
+                  <th scope="col">Enrollment No</th>
+                  <th scope="col">Student Name</th>
+                  <th scope="col">Division</th>
+                  <th scope="col">Batch</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="importRows"></tbody>
+            </table>
+          </div>
+
+          <div class="dialog-foot" style="margin:16px -20px -20px; border-radius:0 0 var(--r-lg) var(--r-lg)">
+            <button class="btn btn-soft" type="button" id="cancelImport">Cancel</button>
+            <button class="btn btn-primary" type="button" id="confirmImport">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4 10-10"/></svg>
+              <span id="confirmLabel">Import valid records</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel" id="resultPanel" hidden aria-labelledby="resultHeading">
+          <header class="panel-head">
+            <div>
+              <h2 id="resultHeading">3 · Import result</h2>
+              <p id="resultSummary">—</p>
+            </div>
+          </header>
+          <div class="import-summary" id="resultSummary2"></div>
+          <div style="margin-top:14px">
+            <a class="btn btn-primary" href="/students.html">Open student directory</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer" id="appFooter"></footer>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/import.js"></script>
+</body>
+</html>

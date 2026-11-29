@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-label="Abstract academic campus with computer engineering motif">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E487C" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#142B4A" stop-opacity=".15"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#CFE0F8" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#CFE0F8" stop-opacity=".04"/>
+    </linearGradient>
+  </defs>
+
+  <!-- soft horizon -->
+  <rect x="0" y="360" width="1200" height="280" fill="url(#wing)"/>
+  <circle cx="1010" cy="128" r="66" fill="#7FB0F0" opacity=".14"/>
+
+  <!-- distant skyline -->
+  <g opacity=".5" fill="#7FB0F0">
+    <rect x="60" y="300" width="86" height="80" rx="4" opacity=".18"/>
+    <rect x="166" y="268" width="58" height="112" rx="4" opacity=".14"/>
+    <rect x="1104" y="286" width="70" height="94" rx="4" opacity=".16"/>
+  </g>
+
+  <!-- main academic block -->
+  <g>
+    <path d="M120 640V392c0-14 10-24 24-24h210c14 0 24 10 24 24v248Z" fill="#0F2340" opacity=".85"/>
+    <path d="M120 392c0-13 10-23 24-23h210c14 0 24 10 24 23v14H120Z" fill="#7FB0F0" opacity=".18"/>
+    <g fill="#CFE0F8" opacity=".35">
+      <rect x="146" y="418" width="24" height="30" rx="3"/>
+      <rect x="190" y="418" width="24" height="30" rx="3"/>
+      <rect x="234" y="418" width="24" height="30" rx="3"/>
+      <rect x="146" y="470" width="24" height="30" rx="3"/>
+      <rect x="190" y="470" width="24" height="30" rx="3"/>
+      <rect x="234" y="470" width="24" height="30" rx="3"/>
+      <rect x="146" y="522" width="24" height="30" rx="3"/>
+      <rect x="190" y="522" width="24" height="30" rx="3"/>
+      <rect x="234" y="522" width="24" height="30" rx="3"/>
+      <rect x="290" y="418" width="24" height="30" rx="3"/>
+      <rect x="290" y="470" width="24" height="30" rx="3"/>
+      <rect x="290" y="522" width="24" height="30" rx="3"/>
+    </g>
+    <path d="M354 640V410" stroke="#7FB0F0" stroke-width="3" opacity=".2"/>
+  </g>
+
+  <!-- library wing -->
+  <g>
+    <path d="M404 640V300c0-16 12-28 28-28h180c16 0 28 12 28 28v340Z" fill="#12304F" opacity=".9"/>
+    <path d="M404 300c0-13 12-23 28-23h180c16 0 28 10 28 23v26H404Z" fill="#7FB0F0" opacity=".22"/>
+    <g stroke="#CFE0F8" stroke-width="2" opacity=".28" fill="none">
+      <path d="M436 380h148M436 430h148M436 480h148M436 530h148M436 580h148"/>
+    </g>
+    <g fill="#CFE0F8" opacity=".22">
+      <circle cx="512" cy="205" r="34"/>
+      <path d="M470 640v-52h84v52Z"/>
+    </g>
+  </g>
+
+  <!-- graduation cap -->
+  <g opacity=".9">
+    <path d="M790 190 620 250l170 60 170-60-170-60Z" fill="#7FB0F0" opacity=".28"/>
+    <path d="M620 250v72c0 20 76 36 170 36s170-16 170-36v-72" stroke="#CFE0F8" stroke-width="5" opacity=".35" fill="none"/>
+    <path d="M960 250v58" stroke="#CFE0F8" stroke-width="4" opacity=".3"/>
+    <circle cx="960" cy="316" r="9" fill="#7FB0F0" opacity=".5"/>
+  </g>
+
+  <!-- technology network motif -->
+  <g stroke="#7FB0F0" stroke-width="2" opacity=".35" fill="none">
+    <path d="M840 385h96l58 62M936 447h74l58-62M936 447v72M1026 385h72"/>
+    <path d="M700 447h-96l-58 62M700 519h-72l-58-62"/>
+  </g>
+  <g fill="#3478D4" opacity=".55">
+    <circle cx="700" cy="447" r="8"/>
+    <circle cx="840" cy="385" r="6"/>
+    <circle cx="936" cy="447" r="8"/>
+    <circle cx="1030" cy="385" r="6"/>
+    <circle cx="1042" cy="519" r="6"/>
+    <circle cx="570" cy="509" r="8"/>
+  </g>
+
+  <!-- foreground path -->
+  <path d="M0 640h1200" stroke="#7FB0F0" stroke-width="2" opacity=".2"/>
+</svg>

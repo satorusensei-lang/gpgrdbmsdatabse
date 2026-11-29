@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142B4A">
+  <meta name="description" content="Dashboard for the GPG Student Database — Government Polytechnic Gandhinagar, Computer Engineering, Semester 3, AY 2026-27.">
+  <title>Dashboard · GPG Student Database</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="dashboard" data-title="Dashboard" data-subtitle="Department overview">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation"></aside>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <div class="app-body">
+      <header class="topbar" id="topbar"></header>
+
+      <main id="main" class="page">
+        <section class="welcome">
+          <div class="welcome-main">
+            <p class="welcome-eyebrow">Academic Year 2026–27 · Winter 2026</p>
+            <h1>Welcome back, <span id="welcomeName">Administrator</span></h1>
+            <p class="welcome-sub">Computer Engineering · Semester 3 · <strong id="welcomeCount">—</strong> students on the register</p>
+            <div class="welcome-actions">
+              <a class="btn btn-light" href="/students.html">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13A4 4 0 0 1 19 7a4 4 0 0 1-3 3.87"/></svg>
+                View students
+              </a>
+              <a class="btn btn-outline-light" href="/students.html#add">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                Add student
+              </a>
+            </div>
+          </div>
+          <div class="welcome-facts">
+            <div><span>Department</span><strong>Computer Engineering</strong></div>
+            <div><span>Semester</span><strong>Third Semester</strong></div>
+            <div><span>Active batches</span><strong id="welcomeBatches">—</strong></div>
+            <div><span>Database</span><strong id="welcomeDatabase">—</strong></div>
+          </div>
+        </section>
+
+        <section class="stat-grid" data-count="6" aria-label="Key statistics">
+          <article class="stat-card stat-total stat-compact">
+            <div class="stat-top">
+              <span class="stat-label">Total Students</span>
+              <span class="stat-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13A4 4 0 0 1 19 7a4 4 0 0 1-3 3.87"/></svg>
+              </span>
+            </div>
+            <p class="stat-value" id="statTotal">—</p>
+            <p class="stat-foot" id="footTotal">Registered in Semester 3</p>
+          </article>
+
+          <article class="stat-card stat-compact" data-division="A">
+            <div class="stat-top">
+              <span class="stat-label">Division A</span>
+              <span class="stat-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+              </span>
+            </div>
+            <p class="stat-value" id="statDivisionA">—</p>
+            <div class="mini-track"><span class="mini-fill" id="barDivisionA" style="width:0%"></span></div>
+            <p class="stat-foot" id="footDivisionA">of total</p>
+          </article>
+
+          <article class="stat-card stat-compact" data-division="B">
+            <div class="stat-top">
+              <span class="stat-label">Division B</span>
+              <span class="stat-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+              </span>
+            </div>
+            <p class="stat-value" id="statDivisionB">—</p>
+            <div class="mini-track"><span class="mini-fill" id="barDivisionB" style="width:0%"></span></div>
+            <p class="stat-foot" id="footDivisionB">of total</p>
+          </article>
+
+          <article class="stat-card stat-compact" data-division="C">
+            <div class="stat-top">
+              <span class="stat-label">Division C</span>
+              <span class="stat-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+              </span>
+            </div>
+            <p class="stat-value" id="statDivisionC">—</p>
+            <div class="mini-track"><span class="mini-fill" id="barDivisionC" style="width:0%"></span></div>
+            <p class="stat-foot" id="footDivisionC">of total</p>
+          </article>
+
+          <article class="stat-card stat-compact">
+            <div class="stat-top">
+              <span class="stat-label">Total Batches</span>
+              <span class="stat-icon" style="background:var(--surface-3);color:var(--ink-2)">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.6"/><rect x="14" y="4" width="7" height="7" rx="1.6"/><rect x="3" y="13" width="7" height="7" rx="1.6"/><rect x="14" y="13" width="7" height="7" rx="1.6"/></svg>
+              </span>
+            </div>
+            <p class="stat-value" id="statBatches">—</p>
+            <p class="stat-foot" id="footBatches">A1 · A2 · A3 · B1 · B2 · C1 · C2</p>
+          </article>
+
+          <article class="stat-card stat-compact">
+            <div class="stat-top">
+              <span class="stat-label">Recently Added</span>
+              <span class="stat-icon" style="background:var(--green-soft);color:#177655">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </span>
+            </div>
+            <p class="stat-value" id="statRecent">—</p>
+            <p class="stat-foot" id="footRecent">records this month</p>
+          </article>
+        </section>
+
+        <section class="panel quick-actions no-print">
+          <header class="panel-head" style="margin-bottom:14px">
+            <div>
+              <h2>Quick actions</h2>
+              <p>Common tasks for the Semester 3 register</p>
+            </div>
+          </header>
+          <div class="quick-grid">
+            <a class="btn btn-primary" href="/students.html#add">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+              Add New Student
+            </a>
+            <a class="btn btn-soft" href="/students.html">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13A4 4 0 0 1 19 7a4 4 0 0 1-3 3.87"/></svg>
+              View All Students
+            </a>
+            <a class="btn btn-soft" href="/students.html?division=A">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+              View Division A
+            </a>
+            <a class="btn btn-soft" href="/students.html?division=B">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+              View Division B
+            </a>
+            <a class="btn btn-soft" href="/students.html?division=C">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+              View Division C
+            </a>
+            <a class="btn btn-soft" href="/reports.html">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>
+              Generate Reports
+            </a>
+          </div>
+        </section>
+
+        <section class="panel no-print">
+          <header class="panel-head" style="margin-bottom:12px">
+            <div>
+              <h2>Quick filters</h2>
+              <p>Jump straight to a division or batch</p>
+            </div>
+          </header>
+          <div class="quick-filters" id="quickFilters"></div>
+        </section>
+
+        <div class="charts-three">
+          <section class="panel" aria-labelledby="batchHeading">
+            <header class="panel-head">
+              <div>
+                <h2 id="batchHeading">Batch distribution</h2>
+                <p>Students across every active batch</p>
+              </div>
+              <span class="pill" id="batchPill">—</span>
+            </header>
+            <div class="bar-chart" id="batchChart" role="img" aria-label="Batch distribution chart">
+              <div class="bar-col"><div class="skeleton skeleton-chart" style="width:34px"></div></div>
+              <div class="bar-col"><div class="skeleton skeleton-chart" style="width:34px"></div></div>
+              <div class="bar-col"><div class="skeleton skeleton-chart" style="width:34px"></div></div>
+              <div class="bar-col"><div class="skeleton skeleton-chart" style="width:34px"></div></div>
+              <div class="bar-col"><div class="skeleton skeleton-chart" style="width:34px"></div></div>
+              <div class="bar-col"><div class="skeleton skeleton-chart" style="width:34px"></div></div>
+              <div class="bar-col"><div class="skeleton skeleton-chart" style="width:34px"></div></div>
+            </div>
+            <div class="bar-chart-grid-x" id="batchAxis">
+              <span>—</span><span>—</span><span>—</span><span>—</span><span>—</span><span>—</span><span>—</span>
+            </div>
+            <ul class="chart-legend" aria-hidden="true">
+              <li><span class="legend-dot" data-division="A"></span>Division A batches</li>
+              <li><span class="legend-dot" data-division="B"></span>Division B batches</li>
+              <li><span class="legend-dot" data-division="C"></span>Division C batches</li>
+            </ul>
+          </section>
+
+          <section class="panel" aria-labelledby="divisionHeading">
+            <header class="panel-head">
+              <div>
+                <h2 id="divisionHeading">Division distribution</h2>
+                <p>Share of total students</p>
+              </div>
+            </header>
+            <div class="donut-wrap">
+              <div class="donut" id="donut" role="img" aria-label="Division distribution chart">
+                <span class="donut-center"><strong id="donutTotal">—</strong><span>students</span></span>
+              </div>
+              <ul class="legend-list" id="divisionLegend">
+                <li><span class="legend-dot is-muted"></span><span class="legend-name">Loading…</span><span class="legend-value">—</span></li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="compareHeading">
+            <header class="panel-head">
+              <div>
+                <h2 id="compareHeading">Division comparison</h2>
+                <p>Relative strength of each division</p>
+              </div>
+            </header>
+            <div class="compare-list" id="divisionCompare">
+              <div class="skeleton skeleton-row"></div>
+              <div class="skeleton skeleton-row"></div>
+              <div class="skeleton skeleton-row"></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel" aria-labelledby="matrixHeading">
+          <header class="panel-head">
+            <div>
+              <h2 id="matrixHeading">Enrollment overview</h2>
+              <p>Batch and division breakdown of the register</p>
+            </div>
+            <span class="pill" id="matrixPill">—</span>
+          </header>
+          <div class="matrix-wrap">
+            <table class="matrix" id="enrollmentMatrix">
+              <thead>
+                <tr>
+                  <th scope="col">Batch</th>
+                  <th scope="col">Division</th>
+                  <th scope="col">Students</th>
+                  <th scope="col">Share</th>
+                </tr>
+              </thead>
+              <tbody id="matrixBody">
+                <tr><td colspan="4"><div class="skeleton skeleton-row"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="chart-grid">
+          <section class="panel" aria-labelledby="recentHeading">
+            <header class="panel-head">
+              <div>
+                <h2 id="recentHeading">Recently added students</h2>
+                <p>Latest records entered into the register</p>
+              </div>
+              <a class="link" href="/students.html">View all
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </a>
+            </header>
+            <div id="recentPanel">
+              <ul class="recent-list" id="recentList">
+                <li><div class="skeleton skeleton-row" style="margin:8px 0"></div></li>
+                <li><div class="skeleton skeleton-row" style="margin:8px 0"></div></li>
+                <li><div class="skeleton skeleton-row" style="margin:8px 0"></div></li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="activityHeading">
+            <header class="panel-head">
+              <div>
+                <h2 id="activityHeading">Recent administrative activity</h2>
+                <p>Audit trail of register changes</p>
+              </div>
+              <span class="pill" id="activityPill">—</span>
+            </header>
+            <div class="activity-list" id="activityList">
+              <div class="skeleton skeleton-row"></div>
+              <div class="skeleton skeleton-row"></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel" aria-labelledby="updatedHeading">
+          <header class="panel-head">
+            <div>
+              <h2 id="updatedHeading">Recently updated records</h2>
+              <p>Students whose details were edited most recently</p>
+            </div>
+          </header>
+          <div id="updatedPanel">
+            <ul class="recent-list" id="updatedList">
+              <li><div class="skeleton skeleton-row" style="margin:8px 0"></div></li>
+            </ul>
+          </div>
+        </section>
+
+        <div class="chart-grid">
+          <section class="panel" aria-labelledby="bookmarksHeading">
+            <header class="panel-head">
+              <div>
+                <h2 id="bookmarksHeading">Bookmarked students</h2>
+                <p>Your favourites, stored in this browser</p>
+              </div>
+            </header>
+            <div class="link-rows" id="favouriteRows"></div>
+          </section>
+
+          <section class="panel" aria-labelledby="viewedHeading">
+            <header class="panel-head">
+              <div>
+                <h2 id="viewedHeading">Recently viewed</h2>
+                <p>Profiles you opened most recently</p>
+              </div>
+            </header>
+            <div class="link-rows" id="viewedRows"></div>
+          </section>
+        </div>
+
+        <section class="panel" aria-labelledby="statusHeading">
+          <header class="panel-head">
+            <div>
+              <h2 id="statusHeading">Database status</h2>
+              <p>Live connection and record counts</p>
+            </div>
+            <button class="btn btn-soft" type="button" id="refreshStatus">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg>
+              Re-check
+            </button>
+          </header>
+          <div class="status-strip" id="databaseStatus">
+            <div><span class="status-dot is-off"></span> Checking connection…</div>
+          </div>
+        </section>
+
+        <div id="dashboardError" class="state-block no-print" hidden>
+          <img class="state-art" src="/assets/empty-search.svg" alt="" width="132" height="96" loading="lazy">
+          <h3>Could not load dashboard data</h3>
+          <p>The database could not be reached. Check your connection and try again.</p>
+          <button class="btn btn-primary" type="button" id="retryStats">Retry</button>
+        </div>
+      </main>
+
+      <footer class="app-footer" id="appFooter"></footer>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>

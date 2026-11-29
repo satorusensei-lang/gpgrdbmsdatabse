@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142B4A">
+  <meta name="description" content="Sign in to the GPG Student Database — Government Polytechnic Gandhinagar, Computer Engineering, Semester 3, AY 2026-27.">
+  <title>Sign in · GPG Student Database</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="login-body">
+  <div class="login-page">
+    <section class="login-visual">
+      <div class="login-brand">
+        <span class="brand-mark">
+          <svg class="brand-mark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 10 12 5 2 10l10 5 10-5Z"/>
+            <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>
+            <path d="M22 10v6"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>GPG</strong>
+          <span>Student Database</span>
+        </span>
+      </div>
+
+      <div class="login-copy">
+        <h1>Student records,<br>beautifully organised.</h1>
+        <p>A single, reliable register for the Computer Engineering Semester 3 batch — attendance, divisions, batches and complete academic history in one place.</p>
+        <ul class="login-features">
+          <li>
+            <span class="login-feature-icon">
+              <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13A4 4 0 0 1 19 7a4 4 0 0 1-3 3.87"/></svg>
+            </span>
+            <span>Complete student directory with division & batch filters</span>
+          </li>
+          <li>
+            <span class="login-feature-icon">
+              <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
+            </span>
+            <span>Live statistics from the institutional database</span>
+          </li>
+          <li>
+            <span class="login-feature-icon">
+              <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 8.4 7 9 4-.6 7-4.6 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <span>Secure administrator access with audit-safe records</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="login-visual-foot">
+        <strong>Government Polytechnic Gandhinagar</strong>
+        Computer Engineering Department · Semester 3 · AY 2026–27 · Winter 2026
+      </div>
+    </section>
+
+    <section class="login-side">
+      <div>
+        <div class="login-mobile-brand">
+          <span class="brand-mark">
+            <svg class="brand-mark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 10 12 5 2 10l10 5 10-5Z"/>
+              <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>
+              <path d="M22 10v6"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>GPG</strong>
+            <span>Student Database</span>
+          </span>
+        </div>
+
+        <div class="login-card">
+          <div class="login-card-top">
+            <span class="login-badge">
+              <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            </span>
+            <h2>Welcome back</h2>
+            <p>Sign in with your administrator credentials to access the student register.</p>
+          </div>
+
+          <form class="login-form" id="loginForm" novalidate>
+            <div class="login-error" id="loginError" role="alert" hidden>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V13M12 16.5h.01"/></svg>
+              <span id="loginErrorText"></span>
+            </div>
+
+            <div class="field">
+              <label for="usernameInput">Username</label>
+              <div class="input-icon-wrap">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <input id="usernameInput" name="username" type="text" placeholder="admin" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+              </div>
+              <p class="field-error" data-error-for="username"></p>
+            </div>
+
+            <div class="field">
+              <label for="passwordInput">Password</label>
+              <div class="input-icon-wrap password-field">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                <input id="passwordInput" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+                <button class="password-toggle" type="button" id="passwordToggle" aria-label="Show password" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" id="passwordToggleIcon"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <p class="field-error" data-error-for="password"></p>
+            </div>
+
+            <div class="login-meta">
+              <label class="checkbox" for="rememberInput">
+                <input id="rememberInput" name="remember" type="checkbox">
+                <span>Remember me for 30 days</span>
+              </label>
+              <span class="login-meta-note">Session ends on browser close</span>
+            </div>
+
+            <button class="btn btn-primary btn-lg btn-block" type="submit" id="loginButton">
+              <span>Sign in</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </form>
+
+          <div class="login-divider">Department access</div>
+
+          <div class="login-hint" style="margin-top:14px">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg>
+            <span>Demo credentials — <strong>admin</strong> / <strong>gpg@2026</strong>. Contact the department office for the live administrator password.</span>
+          </div>
+        </div>
+
+        <p class="login-foot">
+          GPG Student Database · Government Polytechnic Gandhinagar<br>
+          Computer Engineering Department · AY 2026–27
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast-stack" id="toastStack" role="status" aria-live="polite"></div>
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142B4A">
+  <meta name="description" content="Generate PDF, Excel and CSV reports for the GPG Student Database — Government Polytechnic Gandhinagar, Computer Engineering, Semester 3.">
+  <title>Reports · GPG Student Database</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="reports" data-title="Reports" data-subtitle="Reports & exports">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation"></aside>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <div class="app-body">
+      <header class="topbar" id="topbar"></header>
+
+      <main id="main" class="page">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Reports & exports</p>
+            <h1>Report Builder</h1>
+            <p class="page-sub">Generate institutional PDF reports, spreadsheets and printable lists directly from the database.</p>
+          </div>
+          <div class="heading-actions">
+            <a class="btn btn-soft" href="/students.html">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13A4 4 0 0 1 19 7a4 4 0 0 1-3 3.87"/></svg>
+              Student directory
+            </a>
+            <a class="btn btn-primary" href="/import.html">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>
+              Import students
+            </a>
+          </div>
+        </div>
+
+        <section class="panel" aria-labelledby="scopeHeading">
+          <header class="panel-head">
+            <div>
+              <h2 id="scopeHeading">Report scope</h2>
+              <p>Choose what the report should contain</p>
+            </div>
+            <span class="pill" id="recordPill">—</span>
+          </header>
+
+          <div class="report-options" id="reportOptions">
+            <button class="report-option is-active" type="button" data-scope="all">
+              <span class="stat-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+              </span>
+              <span>
+                <strong>Complete student list</strong>
+                <span>Every record in the register, sorted by SR number</span>
+              </span>
+            </button>
+            <button class="report-option" type="button" data-scope="division" data-value="A">
+              <span class="stat-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+              </span>
+              <span>
+                <strong>Division A</strong>
+                <span>Only students in Division A</span>
+              </span>
+            </button>
+            <button class="report-option" type="button" data-scope="division" data-value="B">
+              <span class="stat-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+              </span>
+              <span>
+                <strong>Division B</strong>
+                <span>Only students in Division B</span>
+              </span>
+            </button>
+            <button class="report-option" type="button" data-scope="division" data-value="C">
+              <span class="stat-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+              </span>
+              <span>
+                <strong>Division C</strong>
+                <span>Only students in Division C</span>
+              </span>
+            </button>
+            <button class="report-option" type="button" data-scope="batch" data-value="A1">
+              <span class="stat-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.6"/><rect x="14" y="4" width="7" height="7" rx="1.6"/><rect x="3" y="13" width="7" height="7" rx="1.6"/><rect x="14" y="13" width="7" height="7" rx="1.6"/></svg>
+              </span>
+              <span>
+                <strong>Batch A1</strong>
+                <span>Division A, first batch</span>
+              </span>
+            </button>
+            <button class="report-option" type="button" data-scope="enrollment">
+              <span class="stat-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13"/></svg>
+              </span>
+              <span>
+                <strong>Enrollment number list</strong>
+                <span>Complete list ordered by enrollment number</span>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="actionsHeading">
+          <header class="panel-head">
+            <div>
+              <h2 id="actionsHeading">Generate</h2>
+              <p>Choose the output format</p>
+            </div>
+          </header>
+          <div class="quick-grid">
+            <button class="btn btn-primary" type="button" id="generatePdf">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>
+              Download PDF report
+            </button>
+            <button class="btn btn-soft" type="button" id="generateExcel">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10M15 10v10"/></svg>
+              Download Excel file
+            </button>
+            <button class="btn btn-soft" type="button" id="generateCsv">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h13"/></svg>
+              Download CSV
+            </button>
+            <a class="btn btn-soft" href="/print.html" id="printLink">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 17h10v4H7z"/></svg>
+              Printable view
+            </a>
+            <button class="btn btn-soft" type="button" id="downloadBackup">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+              SQL backup
+            </button>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="previewHeading">
+          <header class="panel-head">
+            <div>
+              <h2 id="previewHeading">Report preview</h2>
+              <p>First 25 records of the selected scope</p>
+            </div>
+            <span class="pill" id="previewCount">—</span>
+          </header>
+          <div class="matrix-wrap">
+            <table class="import-table" id="previewTable">
+              <thead>
+                <tr>
+                  <th scope="col">SR NO</th>
+                  <th scope="col">Enrollment No</th>
+                  <th scope="col">Student Name</th>
+                  <th scope="col">Division</th>
+                  <th scope="col">Batch</th>
+                </tr>
+              </thead>
+              <tbody id="previewBody">
+                <tr><td colspan="5"><div class="skeleton skeleton-row"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer" id="appFooter"></footer>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/reports.js"></script>
+</body>
+</html>

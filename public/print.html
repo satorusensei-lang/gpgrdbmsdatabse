@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142B4A">
+  <meta name="description" content="Printable student list for the GPG Student Database.">
+  <title>Printable list · GPG Student Database</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="print" data-title="Printable list" data-subtitle="Print view">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation"></aside>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <div class="app-body">
+      <header class="topbar" id="topbar"></header>
+
+      <main id="main" class="page">
+        <div class="page-heading no-print">
+          <div>
+            <p class="eyebrow">Print view</p>
+            <h1>Student List</h1>
+            <p class="page-sub">Use your browser's print dialog to print or save as PDF.</p>
+          </div>
+          <div class="heading-actions">
+            <button class="btn btn-soft" type="button" id="scopeSelect" data-scope="all">All students</button>
+            <button class="btn btn-primary" type="button" id="printButton">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 17h10v4H7z"/></svg>
+              Print now
+            </button>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="print-heading">
+            <h1 style="font-size:20px;font-weight:700;color:var(--ink)">Government Polytechnic Gandhinagar</h1>
+            <p style="font-size:13px;color:var(--ink-2);margin-top:3px">Computer Engineering Department · Semester 3 · Academic Year 2026–27 · Winter 2026</p>
+            <p style="font-size:11.5px;color:var(--muted);margin-top:3px" id="printMeta">—</p>
+          </div>
+
+          <div class="matrix-wrap">
+            <table class="print-table" id="printTable">
+              <thead>
+                <tr>
+                  <th scope="col">SR NO</th>
+                  <th scope="col">Enrollment No</th>
+                  <th scope="col">Student Name</th>
+                  <th scope="col">Division</th>
+                  <th scope="col">Batch</th>
+                </tr>
+              </thead>
+              <tbody id="printBody">
+                <tr><td colspan="5"><div class="skeleton skeleton-row"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="stat-foot no-print" id="printCount" style="margin-top:12px">Loading…</p>
+        </section>
+      </main>
+
+      <footer class="app-footer" id="appFooter"></footer>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/print.js"></script>
+</body>
+</html>

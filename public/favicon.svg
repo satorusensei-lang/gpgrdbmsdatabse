@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="GPG Student Database">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d4ed8"/>
+      <stop offset="1" stop-color="#0f2b52"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#g)"/>
+  <path d="M50 26 32 17 14 26l18 9 18-9Z" fill="none" stroke="#9dc0ff" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M21 30v9c0 3.3 4.9 6 11 6s11-2.7 11-6v-9" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M50 26v10" fill="none" stroke="#9dc0ff" stroke-width="3" stroke-linecap="round"/>
+</svg>

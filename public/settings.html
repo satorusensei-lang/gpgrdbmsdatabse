@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142B4A">
+  <meta name="description" content="Settings for the GPG Student Database — institutional information, database status, account and appearance preferences.">
+  <title>Settings · GPG Student Database</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="settings" data-title="Settings" data-subtitle="Institutional profile">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation"></aside>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <div class="app-body">
+      <header class="topbar" id="topbar"></header>
+
+      <main id="main" class="page">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Configuration</p>
+            <h1>Settings</h1>
+            <p class="page-sub">Institutional information, database status and interface preferences.</p>
+          </div>
+          <div class="heading-actions">
+            <button class="btn btn-soft" type="button" id="signOutSettings">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+              Sign out
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <section class="panel settings-card" aria-labelledby="instituteHeading">
+            <header class="settings-card-head">
+              <span class="stat-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 8.4 7 9 4-.6 7-4.6 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <div>
+                <h2 id="instituteHeading">Institution information</h2>
+                <p>Academic identity of this register</p>
+              </div>
+            </header>
+            <dl class="data-list">
+              <div><dt>Institution</dt><dd>Government Polytechnic Gandhinagar</dd></div>
+              <div><dt>Department</dt><dd>Computer Engineering</dd></div>
+              <div><dt>Semester</dt><dd>Third Semester</dd></div>
+              <div><dt>Academic year</dt><dd>2026–27</dd></div>
+              <div><dt>Examination term</dt><dd>Winter 2026</dd></div>
+              <div><dt>Register table</dt><dd>GPG_STUDENT_DATABASE</dd></div>
+            </dl>
+          </section>
+
+          <section class="panel settings-card" aria-labelledby="databaseHeading">
+            <header class="settings-card-head">
+              <span class="stat-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+              </span>
+              <div>
+                <h2 id="databaseHeading">Database status</h2>
+                <p>Live connection and record count</p>
+              </div>
+            </header>
+            <dl class="data-list">
+              <div><dt>Status</dt><dd id="dbStatus"><span class="badge badge-neutral">Checking…</span></dd></div>
+              <div><dt>Engine</dt><dd id="dbEngine">—</dd></div>
+              <div><dt>Table</dt><dd id="dbTable">GPG_STUDENT_DATABASE</dd></div>
+              <div><dt>Records</dt><dd id="dbRecords">—</dd></div>
+              <div><dt>Last checked</dt><dd id="dbChecked">—</dd></div>
+            </dl>
+            <div>
+              <button class="btn btn-soft" type="button" id="refreshDatabase">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg>
+                Re-check connection
+              </button>
+            </div>
+          </section>
+
+          <section class="panel settings-card" aria-labelledby="accountHeading">
+            <header class="settings-card-head">
+              <span class="stat-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </span>
+              <div>
+                <h2 id="accountHeading">Account settings</h2>
+                <p>Current administrator session</p>
+              </div>
+            </header>
+            <dl class="data-list">
+              <div><dt>Signed in as</dt><dd id="accountUser">—</dd></div>
+              <div><dt>Role</dt><dd id="accountRole">—</dd></div>
+              <div><dt>Session expires</dt><dd id="accountExpiry">—</dd></div>
+              <div><dt>Password</dt><dd>Managed by the department office</dd></div>
+            </dl>
+            <p class="field-hint">Ask the Computer Engineering department office to reset administrator credentials. Sessions expire 12 hours after sign-in unless "remember me" is used.</p>
+          </section>
+
+          <form class="panel settings-card" id="settingsForm" aria-labelledby="appearanceHeading" novalidate>
+            <header class="settings-card-head">
+              <span class="stat-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/><circle cx="19" cy="12" r="2"/></svg>
+              </span>
+              <div>
+                <h2 id="appearanceHeading">Appearance</h2>
+                <p>Stored in this browser only</p>
+              </div>
+            </header>
+
+            <div class="toggle-row">
+              <span class="toggle-text"><strong>Compact table rows</strong><span>Fits more students on screen</span></span>
+              <label class="switch">
+                <input type="checkbox" id="compactToggle" aria-label="Compact table rows">
+                <span class="switch-track"><span class="switch-thumb"></span></span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <span class="toggle-text"><strong>Reduce motion</strong><span>Disables transitions and animations</span></span>
+              <label class="switch">
+                <input type="checkbox" id="motionToggle" aria-label="Reduce motion">
+                <span class="switch-track"><span class="switch-thumb"></span></span>
+              </label>
+            </div>
+
+            <label class="page-size" style="margin-top:6px">
+              Rows per page
+              <select id="pageSizeSetting" aria-label="Default rows per page">
+                <option value="10">10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+              </select>
+            </label>
+
+            <p class="field-hint">Preferences apply to the student directory on this device.</p>
+          </form>
+
+          <section class="panel settings-card" aria-labelledby="securityHeading">
+            <header class="settings-card-head">
+              <span class="stat-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 8.4 7 9 4-.6 7-4.6 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <div>
+                <h2 id="securityHeading">Security</h2>
+                <p>Session and credential settings</p>
+              </div>
+            </header>
+
+            <dl class="data-list">
+              <div><dt>Session cookie</dt><dd>HttpOnly · SameSite=Lax</dd></div>
+              <div><dt>Password storage</dt><dd id="passwordMode">—</dd></div>
+              <div><dt>Server-side validation</dt><dd>Enabled on every request</dd></div>
+              <div><dt>SQL injection protection</dt><dd>Parameterised queries only</dd></div>
+            </dl>
+
+            <label class="page-size">
+              Sign out after inactivity
+              <select id="idleMinutesSetting" aria-label="Sign out after inactivity (minutes)">
+                <option value="15">15 minutes</option>
+                <option value="30">30 minutes</option>
+                <option value="60">60 minutes</option>
+                <option value="120">2 hours</option>
+                <option value="0">Never</option>
+              </select>
+            </label>
+            <p class="field-hint">Inactivity applies to mouse, keyboard and touch input on this device.</p>
+          </section>
+        </div>
+
+        <section class="panel" aria-labelledby="backupHeading">
+          <header class="panel-head">
+            <div>
+              <h2 id="backupHeading">Backup and export</h2>
+              <p>Download a snapshot of the register at any time</p>
+            </div>
+            <span class="pill" id="backupPill">—</span>
+          </header>
+          <div class="quick-grid">
+            <button class="btn btn-soft" type="button" id="backupSql">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+              SQL backup (.sql)
+            </button>
+            <button class="btn btn-soft" type="button" id="backupCsv">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h13"/></svg>
+              Full CSV export
+            </button>
+            <button class="btn btn-soft" type="button" id="backupExcel">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10M15 10v10"/></svg>
+              Excel export (.xls)
+            </button>
+            <a class="btn btn-soft" href="/reports.html">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>
+              Report builder
+            </a>
+          </div>
+          <p class="field-hint" style="margin-top:10px">Backups are read-only snapshots. They never modify the live database.</p>
+        </section>
+      </main>
+
+      <footer class="app-footer" id="appFooter"></footer>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/settings.js"></script>
+</body>
+</html>
