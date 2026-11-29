@@ -1,0 +1,18 @@
+# GPG Student Database - Gitignore
+# See https://help.github.com/articles/ignoring-files/
+
+# Database file (created on first run, don't commit)
+data/gpg.db
+
+# Environment variables (contains passwords)
+.env
+
+# Dependencies (installed via npm install)
+node_modules/
+
+# Logs
+*.log
+
+# Runtime platform specific
+.DS_Store
+Thumbs.db
