@@ -80,7 +80,8 @@ const TIMESTAMP_COLUMNS = [
 async function tableColumns(db, table) {
   if (db.kind === 'postgres') {
     const { rows } = await db.query(
-      `SELECT column_name AS name FROM information_schema.columns WHERE table_name = ?`,
+      `SELECT column_name AS name FROM information_schema.columns
+       WHERE table_schema = current_schema() AND UPPER(table_name) = UPPER(?)`,
       [table],
     );
     return new Set(rows.map((row) => String(row.name).toUpperCase()));
@@ -210,18 +211,41 @@ function toPgPlaceholders(sql) {
   return out;
 }
 
-function createPostgresDriver() {
+function createPostgresPool(connectionString) {
   const { Pool } = require('pg');
-  const connectionString = process.env.DATABASE_URL;
   const isLocal = /@(localhost|127\.0\.0\.1)/.test(connectionString);
 
-  const pool = new Pool({
+  return new Pool({
     connectionString,
     max: Number(process.env.PG_POOL_MAX || 5),
+    // Hosted platforms close idle outbound connections (Netlify: 60 s), so
+    // release idle clients well before that to avoid handing out dead sockets.
+    idleTimeoutMillis: 30000,
     ssl: isLocal || process.env.PGSSL === 'disable'
       ? false
       : { rejectUnauthorized: false },
   });
+}
+
+/**
+ * Returns the Netlify Database pool when the app runs on Netlify (or under
+ * `netlify dev`), otherwise null.
+ */
+function netlifyDatabasePool() {
+  let netlifyDb;
+  try {
+    netlifyDb = require('@netlify/database');
+  } catch {
+    return null;
+  }
+  try {
+    return netlifyDb.getDatabase().pool;
+  } catch {
+    return null;
+  }
+}
+
+function createPostgresDriver(pool, label = 'PostgreSQL') {
 
   pool.on('error', (error) => {
     console.error('[db] unexpected PostgreSQL pool error:', error.message);
@@ -229,7 +253,7 @@ function createPostgresDriver() {
 
   return {
     kind: 'postgres',
-    label: 'PostgreSQL',
+    label,
     async query(sql, params = []) {
       const result = await pool.query(toPgPlaceholders(sql), params);
       return { rows: result.rows, rowCount: result.rowCount || 0 };
@@ -269,16 +293,28 @@ let driver = null;
 
 function getDriver() {
   if (!driver) {
-    driver = process.env.DATABASE_URL
-      ? createPostgresDriver()
-      : createSqliteDriver();
+    if (process.env.DATABASE_URL) {
+      driver = createPostgresDriver(createPostgresPool(process.env.DATABASE_URL));
+    } else {
+      const pool = netlifyDatabasePool();
+      driver = pool
+        ? createPostgresDriver(pool, 'Netlify Database (PostgreSQL)')
+        : createSqliteDriver();
+    }
   }
   return driver;
 }
 
 function readSeedRecords() {
+  if (!fs.existsSync(SEED_FILE)) {
+    console.warn(
+      `[db] seed file not found (${path.relative(path.join(__dirname, '..'), SEED_FILE)}); `
+      + 'starting with an empty table. Add records via the Import page or restore the seed file.',
+    );
+    return [];
+  }
   const seed = JSON.parse(fs.readFileSync(SEED_FILE, 'utf8'));
-  return seed.records;
+  return Array.isArray(seed.records) ? seed.records : [];
 }
 
 async function countStudents() {
@@ -301,8 +337,8 @@ async function init() {
   const existing = await countStudents();
   let inserted = 0;
 
-  if (existing === 0) {
-    const records = readSeedRecords();
+  const records = existing === 0 ? readSeedRecords() : [];
+  if (records.length > 0) {
     await db.transaction(async (run) => {
       for (const record of records) {
         await run(INSERT_SQL, record);

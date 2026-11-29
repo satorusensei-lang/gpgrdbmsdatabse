@@ -95,6 +95,13 @@ async function start() {
   }
 }
 
-start();
+// Start a standalone server only when run directly (`npm start`). On Netlify,
+// netlify/server/index.mjs imports the app and starts it instead.
+if (require.main === module) {
+  start();
+}
 
 module.exports = app;
+module.exports.app = app;
+module.exports.db = db;
+module.exports.config = config;

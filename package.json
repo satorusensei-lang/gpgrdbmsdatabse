@@ -18,6 +18,8 @@
     "node": ">=22.5.0"
   },
   "dependencies": {
+    "@netlify/database": "^2.0.4",
+    "@netlify/server": "^0.1.6",
     "express": "^4.21.2",
     "pg": "^8.13.1"
   }
